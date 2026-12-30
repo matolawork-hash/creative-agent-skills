@@ -65,3 +65,10 @@ Secara **default**, pilih dan jalankan kombinasi paling optimal, ringan di CPU `
 4. **Penulisan Naskah, Niche, & Pemantik Hook Antar-Adegan:**
    - Saat menyusun naskah video dari nol (3 detik pembuka, pola masalah-solusi, dan transisi pemantik rasa ingin tahu antar-adegan), rujuk panduan penentuan niche dan formula hook di `<carousel-reel-skill-dir>/references/01-brand-niche.md` serta `02-hook-copy-guide.md` agar ritme narasi tajam dan tidak bertele-tele.
 
+
+---
+
+## Static Studio Product Export Mode (Optional Add-On — Non-Destructive)
+This section applies **ONLY** when the user explicitly requests static studio product images (`.webp` / `.png`) instead of a video. All existing 2D/2.5D/3D video workflows remain unchanged:
+- **Path A (Zero-Cost Retina Studio Render):** Build a single HTML/CSS studio scene (directional warm/dark key light, soft layered shadows, crisp typography `>= 24px`), capture via Playwright at `2x` scale, and convert/crop to uniform `.webp` using `<website-delight-skill-dir>/scripts/generate_studio.py` (skip audio TTS and FFmpeg video assembly).
+- **Path B (Commercial Studio Photography):** When `GEMINI_API_KEY` is available for physical/3D products, generate via `gemini-2.5-flash-image` and uniform-crop to `.webp` using `<website-delight-skill-dir>/scripts/generate_studio.py`.

@@ -68,3 +68,10 @@ To guarantee that every carousel slide and vertical motion reel is effortless to
 
 ### 3. Adaptive Copy Compression & Zero Overflow
 - **Compress Text to Fit Large Fonts:** Whenever using `28px+` typography inside cards, diagrams, or comparison panels, automatically keep supporting phrases concise (**3–6 punchy words**, and diagram sub-labels **2–4 words**) and expand container padding so whitespace stays balanced with **zero overflow or clipping**.
+
+---
+
+## Studio-Grade Product & Mockup Visuals (Optional Enhancement)
+When showcasing digital products, UI screens, or physical items inside carousel slides or motion reels:
+- **Digital Products & UI Mockups (Zero-Cost Path A):** Render crisp HTML/CSS studio cards (warm/dark directional key-light backdrop, soft layered elevation shadows, minimum `24px` internal typography) directly inside the Playwright canvas so text stays razor-sharp.
+- **Physical Products & 3D Objects (Path B):** If `GEMINI_API_KEY` is active, generate clean studio product renders (`gemini-2.5-flash-image`, directional studio lighting, zero watermarks/random text) and uniform-crop them using `<website-delight-skill-dir>/scripts/generate_studio.py` (or Pillow) before embedding into slides.

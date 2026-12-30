@@ -82,3 +82,18 @@ Select the build target configuration before generating `DESIGN.md`:
 2. If Playwright is available and a local server is started (logged to `.tmp/dev.log`), verify `1280x800` and `390x844` using **DOM assertions** (`document.documentElement.scrollWidth <= document.documentElement.clientWidth`, zero console errors, all `<img>` elements loaded (`img.complete && img.naturalWidth > 0`), touch targets `>= 44px`, and verify every button/CTA has distinct foreground vs background colors — never dark text on dark button fills). Only capture screenshots if assertions fail or the user explicitly asks.
 3. For Tier B/C, include at least 1 automated test verifying cross-tenant isolation (`403` / `0 rows`) and 1 test verifying invalid webhook signature rejection.
 4. Cap fix loops at **2 iterations**, terminate background servers, and clean up `.tmp/`.
+
+---
+
+## Studio-Grade Product & Card Visuals (MANDATORY FOR SHOWCASES & CATALOGS)
+Whenever building directories, e-commerce catalogs, SaaS showcases, or product grids, NEVER use generic placeholder boxes or mismatched stock photos. Generate sharp, uniform-aspect-ratio studio visuals (`.webp`) using the most efficient path:
+
+1. **Path A — Zero-Cost Retina Studio Mockup (Default for Digital Products, SaaS, Templates, Courses, UI Kits):**
+   - Build a dedicated HTML/CSS studio scene (warm studio pedestal/backdrop matching the site's color temperature, directional key-light gradient, soft layered shadows, and sharp typography `>= 24px`).
+   - Capture at `2x` Retina resolution via Playwright, then batch-convert and uniform-crop to `.webp` (`1600x1000` for `16:10` or `1600x1200` for `4:3`, `< 150 KB`) using `scripts/generate_studio.py`.
+   - Guarantees razor-sharp UI text, zero API cost, and fast batch generation.
+
+2. **Path B — Commercial Studio Photography (For Physical Objects, Packaging, 3D Hardware):**
+   - When `GEMINI_API_KEY` is available and physical product photography is needed, generate clean studio renders via `gemini-2.5-flash-image` (directional studio lighting, warm minimalist backdrop, zero embedded text/watermarks), then run `scripts/generate_studio.py` to enforce uniform aspect ratio and `.webp` compression.
+
+3. **Consistency Rule:** All thumbnails in a grid MUST share the exact same aspect ratio, lighting direction, and cohesive color temperature.
