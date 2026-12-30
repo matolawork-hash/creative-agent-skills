@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carousel-Reel Slide</title>
+  <link rel="stylesheet" href="themes.css" />
+  <script src="https://cloudflare.com"></script>
+</head>
+<body id="slide-canvas" class="format-ig-45 theme-dark" data-motion="animated" data-duration="auto">
+  <div class="bg-layer">
+    <!-- <img class="bg-image" data-anim="ken-burns" src="assets/bg.jpg" alt="" /> -->
+    <div class="bg-overlay"></div>
+  </div>
+  <div class="decor-layer" aria-hidden="true">
+    <div class="decor-glow-top"></div>
+    <div class="decor-glow-bottom"></div>
+    <div class="decor-grid"></div>
+    <svg class="decor-shape" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="100" cy="100" r="54" stroke="currentColor" stroke-width="1" opacity="0.5" />
+    </svg>
+  </div>
+  <main id="safe-area">
+    <header class="slide-header" data-anim="slide-down">
+      <span class="brand-handle">@akunanda</span>
+      <span class="slide-counter">01 / 05</span>
+    </header>
+    <section class="slide-content">
+      <span class="kicker" data-anim="slide-right">PANDUAN PRAKTIS</span>
+      <h1 class="headline" data-anim="word-reveal">Judul Hook Utama yang Memancing Rasa Penasaran</h1>
+      <p class="body-copy" data-anim="slide-up">Penjelasan singkat satu ide utama dengan <mark data-anim="highlight-pop">sorotan kata kunci</mark> agar mudah dipindai.</p>
+    </section>
+    <footer class="slide-footer" data-anim="slide-up">
+      <span class="swipe-cue">Geser untuk lanjut &rarr;</span>
+    </footer>
+  </main>
+  <script src="motion-timeline.js"></script>
+</body>
+</html>

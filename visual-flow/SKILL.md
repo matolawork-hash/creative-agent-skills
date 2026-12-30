@@ -1,0 +1,67 @@
+---
+name: visual-flow
+description: Unified visual & video production skill with Quality-First Waterfall Routing (Paid APIs like Kling/Hailuo/WaveSpeed/fal.ai -> Google AI Plus web subscription -> Programmatic 12 animation styles & FFmpeg), preserving compact camera tokens and zero-conflict style loading.
+---
+
+# Visual Flow — Quality-First Media, Storyboard & Motion Engine
+
+Use this skill for all image generation, UGC video clips, ads, YouTube long-form/Shorts, and programmatic explainer/motion graphics.
+
+## 1. Quality-First Waterfall Routing (Best Available -> Zero-Cost Fallback)
+Always attempt the highest-quality active engine for the task first, and automatically cascade down when API keys are absent or paid credits/quotas are exhausted (`402` / `insufficient balance` / `quota exceeded`):
+
+1. **Tier 1 — Paid High-Precision APIs (When Keys & Balance Exist in `.env`):**
+   - **Video (Kling AI / Hailuo MiniMax / Veo API):** Check `WAVESPEED_API_KEY`, `FAL_KEY`, `KLING_API_KEY`, or `GEMINI_API_KEY` in environment/workspace `.env`. Use **Kling** or **Hailuo** for realistic human motion, product ads, and complex physics.
+   - **Images (FLUX Pro / Nano Banana API):** Use configured paid image APIs for crisp commercial product renders.
+   - **Auto-Fallback Trigger:** On any billing, balance, or rate-limit error, log a brief notice and immediately fall back to **Tier 2** without halting the task.
+
+2. **Tier 2 — Google AI Plus Web Subscription (`Rp 0` Extra API Cost):**
+   - **Video / UGC (Veo 3.1 / Gemini Omni Flash):** Automate `https://labs.google` (`9:16` for Shorts/Reels/UGC, `16:9` for YouTube/Web) via Playwright persistent profile (`channel="chrome"`, `--user-data-dir="$HOME/.cache/ms-playwright/google-ai-profile"`).
+   - **Images (Nano Banana):** Automate `https://google.com` using the same persistent profile.
+
+   - **Hardware Guardrail:** NEVER install or run heavy local local PyTorch AI video/image inference on the user's CPU-only i3-1215U laptop.
+
+4. **Tier 4 — Programmatic Animation Styles & Stock Fallback (Always Available):**
+   - Render educational explainers, maps, and motion graphics deterministically via code (**Remotion**, **HTML5 Canvas**, **Three.js**, or **SVG + FFmpeg**), or source royalty-free clips/photos (Pexels/Mixkit/Unsplash) processed via **FFmpeg**.
+
+## 2. Token-Saving Style & Camera Conflict Rules (CRITICAL)
+- **Compact Camera Lock (`visual-kit` Default):** For all AI video generation (Kling, Hailuo, Veo/Flow) and standard UGC/ad storyboards, strictly use the compact `camera_angle` and `camera_motion` presets from `references/motion-and-storyboard.md` and `references/long-form-and-styles.md`. **DO NOT** read `styles/*.md` for general AI video or UGC tasks.
+- **Single-File Style Loading (`styles/*.md`):** Load **AT MOST ONE** file from `styles/` and **ONLY** when the user explicitly requests a programmatic explainer/animation style:
+  - `styles/vox-style-explainer.md` | `styles/cgp-grey-style.md` | `styles/zelva-parallax-story.md`
+  - `styles/3d-map-explainer.md` | `styles/fern-3d-documentary.md` | `styles/engineered-within-3d.md`
+  - `styles/paint-explainer.md` | `styles/minutephysics-explainer.md` | `styles/all-answers-science.md`
+  - `styles/rick-clips-3d-explainer.md` | `styles/zackd-films-explainer.md` | `styles/roblox-style-3d.md`
+- **Multi-Scene & Audio Sync:** Load `references/motion-and-storyboard.md`, `references/long-form-and-styles.md`, and `references/tool-routing-fallback.md` whenever building multi-scene scripts, long-form videos, or mixing TTS voiceovers, Whisper SRT subtitles, and Pydub/FFmpeg audio tracks.
+
+## 3. Quality & Post-Processing Guardrails
+- **Image Prompts:** Specify camera lens (`35mm`/`50mm`), natural/studio lighting, authentic textures, and **strictly zero baked-in text/watermarks**.
+- **Video Delivery (`FFmpeg`):** Normalize social/UGC clips to `1080x1920` (`9:16`) or `1920x1080` (`16:9`), `30fps`, `H.264` (`-crf 20 -pix_fmt yuv420p`). Compress web hero video loops to `< 600KB` (`-crf 23 -movflags +faststart`) and web images to `.webp` (`< 180KB`).
+
+## Mode Opsional: Rekaman Suara Sendiri & Smart Cut/Grade
+Jangan ubah alur standar di atas kecuali pengguna meminta rekaman suara sendiri, pemotongan otomatis, atau color grading video realistis. Panduan lengkap tersedia di `references/smart-cut-and-grade.md` dan skrip di `helpers/`:
+- **Rekaman Suara Sendiri (Custom Voiceover):** Jika pengguna memberikan rekaman suara/video sendiri, lewati langkah TTS dan transkripsikan langsung via `python3 <visual-flow-skill-dir>/helpers/transcribe.py` (memakai `GROQ_API_KEY`, tanpa ElevenLabs).
+- **Auto-Jumpcut & Anti-Pop Fade (30 ms):** Gunakan `helpers/render.py` untuk memangkas jeda hening, gumaman (*umm, uh, salah mulai*), dan ekor akhir kosong dengan transisi audio fade `30 ms` di FFmpeg.
+- **Auto Color Grading:** Gunakan `helpers/grade.py` untuk menerapkan preset warna FFmpeg pada klip video realistis/UGC.
+
+## Prinsip Eksekusi Otomatis (Smart Defaults & User Override)
+Secara **default**, pilih dan jalankan kombinasi paling optimal, ringan di CPU `i3-1215U`, dan hemat kuota — **kecuali jika prompt pengguna memerintahkan hal yang berbeda**:
+
+1. **Pemilihan Visual 3D & Karakter Otomatis:**
+   - **Karakter 2D (Doodle / Flat Vector):** Render langsung via SVG/HTML + CSS/Playwright (0 biaya API).
+   - **Karakter 2.5D (Parallax):** Pisahkan layer karakter & latar (Nano Banana/SVG) lalu beri efek kedalaman kamera di HTML/Playwright.
+   - **Karakter 3D / 4D:** Wajib buat *anchor image* di **Nano Banana** lebih dulu untuk mengunci tokoh, lalu animasikan via **Google Flow (Image-to-Video)**.
+   - **Peta 3D Ringan / Edukasi Wilayah:** Gunakan gaya **3D Isometrik / Vox** bawaan agar render cepat.
+   - **Dokumenter Vertikal 3D / Investigasi / Rekonstruksi Peristiwa (`references/dokumenter-3d/`):** Gunakan otomatis saat topik membahas kronologi kejadian, bencana, sejarah, atau simulasi fisika/partikel (`fx.js` & `words_to_script.py`). Baca `references/dokumenter-3d/SKILL.md` sebelum mengeksekusi mode ini.
+
+2. **Pemilihan Gaya Subtitle Kotak Berwarna Otomatis:**
+   - **Video Vertikal 9:16 (Reels / Shorts / TikTok / UGC / Dokumenter):** Gunakan **kotak berwarna membulat + sorotan per kata (*karaoke highlight*)** (maksimal 4–5 kata per baris) via **Groq Whisper API** (fallback otomatis: **mutagen/pydub**).
+   - **Video Horizontal 16:9 (Edukasi / Tutorial / Presentasi):** Gunakan **kotak kalimat utuh statis (*clean phrase box*)**.
+
+3. **Routing Suara, Generator Video, & Finishing Otomatis:**
+   - **Suara (TTS):** Jika ada rekaman sendiri, langsung pakai `helpers/transcribe.py` (`GROQ_API_KEY`). Jika TTS: gunakan **Gemini TTS** (gaya emosional/UGC) atau **Chirp 3 HD** (narator edukasi/sejarah bila kredensial GCP aktif), dengan fallback otomatis ke **edge-tts** (gratis).
+   - **Generator Video AI (jika MCP/API tersedia):** **Hailuo** (ekspresi wajah/close-up/UGC), **Kling AI** (fisika/gerakan cepat), **Wan / HappyWan** (klip panjang 15–45 dtk/lip-sync ekonomis), atau **Google Flow**.
+   - **Audio & Finishing:** Terapkan `helpers/render.py` (*auto-jumpcut* jeda/gumaman + *audio fade* `30 ms` anti-pop), *loudnorm -14 LUFS*, dan `helpers/grade.py` (*color grading* FFmpeg untuk klip realistis/UGC).
+
+4. **Penulisan Naskah, Niche, & Pemantik Hook Antar-Adegan:**
+   - Saat menyusun naskah video dari nol (3 detik pembuka, pola masalah-solusi, dan transisi pemantik rasa ingin tahu antar-adegan), rujuk panduan penentuan niche dan formula hook di `<carousel-reel-skill-dir>/references/01-brand-niche.md` serta `02-hook-copy-guide.md` agar ritme narasi tajam dan tidak bertele-tele.
+
