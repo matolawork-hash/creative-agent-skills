@@ -21,3 +21,7 @@ Keep each shot to 2–3 lines:
 ## 4. Asset Hygiene (Portable)
 - Use lowercase, space-free filenames (e.g., `scene-01-hook.png`, `shot-04-diagram.svg`).
 - Store still assets, generated clips, audio, and renders in separate project folders (`assets/`, `clips/`, `audio/`, `out/`).
+## Platform Safe-Zone & Anti-Overlap Rules
+- **9:16 Vertical Safe-Zone:** Keep all captions, lower-thirds, and key visuals inside `top >= 15%`, `bottom <= 78%`, `left >= 6%`, `right <= 86%` to prevent UI obstruction on Shorts/Reels/TikTok.
+- **No Text Collision:** Never render animated titles or data callouts inside the active subtitle band simultaneously.
+- **Subtle Audio Cues:** Optionally layer low-volume transition SFX (`-18dB` to `-22dB` below VO) only on major scene shifts without masking speech.

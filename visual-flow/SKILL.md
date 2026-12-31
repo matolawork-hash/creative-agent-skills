@@ -78,3 +78,9 @@ This section applies **ONLY** when the user explicitly requests static studio pr
 ## Optional Module: Curiosity Script & Visual Flow (Non-Breaking, Full-Auto)
 Berjalan otomatis pada tahap penyusunan naskah dan alur adegan untuk video/visual promosi. **Dilarang memodifikasi skrip rendering gambar, video, maupun pipeline normalisasi FFmpeg yang sudah ada.**
 - **Eksekusi Satu Kali Jalan:** Langsung tentukan sudut pandang pertanyaan pembuka terkuat, susun naskah 3 babak (*Pertanyaan Penasaran -> Penjelasan Visual Konkret -> Produk Muncul di Akhir*), dan segera eksekusi pipeline visual hingga tuntas tanpa jeda konfirmasi.
+
+## Post-Render QC Gate (Lightweight)
+Before concluding any video task, verify via `timeline_view.py` and `ffprobe`:
+1. Exact target resolution (`1920x1080` or `1080x1920`) and `30fps` CFR with non-zero audio stream.
+2. Zero overlapping text/captions and full compliance with 9:16 safe-zones.
+3. No unintended black frames at head/tail and clean audio sync at sentence boundaries.

@@ -340,3 +340,12 @@ Things that consistently fail regardless of style:
 - **Editing before confirming the strategy.** Never.
 - **Re-transcribing cached sources.** Immutable outputs of immutable inputs.
 - **Assuming what kind of video it is.** Look first, ask second, edit last.
+
+## Word-Boundary Snap & Loudness Standard
+- **Word-Boundary Snap:** Align all cut points and scene transitions to natural word/sentence pauses from `transcribe.py` timestamps (never cut mid-word).
+- **Broadcast Loudness:** Normalize final mixed audio to `-15 LUFS` (`loudnorm=I=-15:TP=-1.5:LRA=11`) for consistent playback across horizontal and vertical platforms.
+
+## Optional Source Clipping via yt-dlp CLI (Lightweight)
+When repurposing existing YouTube footage into Shorts/Reels, invoke the system `yt-dlp` binary directly (do not bundle `yt-dlp` source files) and enforce transformative value:
+1. **Fetch Targeted Segments Only:** Use `yt-dlp --download-sections "*START-END" -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 URL` instead of downloading full long-form videos.
+2. **Transformative Packaging:** Always add original commentary/VO, analytical captions, `9:16` reframing, or HyperFrames context overlays rather than raw re-uploads.
