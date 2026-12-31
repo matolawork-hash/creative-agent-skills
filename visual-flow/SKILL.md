@@ -84,3 +84,9 @@ Before concluding any video task, verify via `timeline_view.py` and `ffprobe`:
 1. Exact target resolution (`1920x1080` or `1080x1920`) and `30fps` CFR with non-zero audio stream.
 2. Zero overlapping text/captions and full compliance with 9:16 safe-zones.
 3. No unintended black frames at head/tail and clean audio sync at sentence boundaries.
+
+## Engine Selection & Render Guardrails
+1. **Explicit Prompt Override First:** If the user prompt explicitly specifies a tool or engine (e.g., "render visuals with Kling", "use Gemini TTS", "use Three.js"), strictly honor that exact engine first; only fall back if it fails or is unavailable, and report it clearly.
+2. **Default Tiered Fallback (Best -> Free):** When no specific engine is mandated in the prompt, autonomously select and test the best available chain down to free fallbacks (visuals matched to film genre; VO via Gemini TTS -> edge-tts; captions via Groq Whisper -> VTT -> HTML).
+3. **Single Active Subtitle Channel (No Double Captions):** Whichever subtitle tier is chosen, ensure **only one** caption renderer is active per render—never render HTML captions simultaneously on top of burned-in ASS/SRT subtitles.
+4. **Header Bounds & Visual QC:** Keep top header text on `1080x1920` at `font-size >= 48px` with `max-width: 80%` centered (`overflow-wrap: break-word`), and visually inspect the `helpers/timeline_view.py` contact sheet before completing the task.
