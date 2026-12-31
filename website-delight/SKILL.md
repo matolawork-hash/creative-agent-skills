@@ -97,3 +97,14 @@ Whenever building directories, e-commerce catalogs, SaaS showcases, or product g
    - When `GEMINI_API_KEY` is available and physical product photography is needed, generate clean studio renders via `gemini-2.5-flash-image` (directional studio lighting, warm minimalist backdrop, zero embedded text/watermarks), then run `scripts/generate_studio.py` to enforce uniform aspect ratio and `.webp` compression.
 
 3. **Consistency Rule:** All thumbnails in a grid MUST share the exact same aspect ratio, lighting direction, and cohesive color temperature.
+
+---
+
+## Optional Module: Curiosity Hook & Editorial Conversion (Non-Breaking, Full-Auto)
+Aktif otomatis saat user membuat halaman penjualan, landing page, atau showcase produk. **Dilarang mengubah aturan layout, tipografi minimal 14px, responsivitas, atau standar studio visual inti.**
+- **Eksekusi Satu Kali Jalan:** Jangan berhenti untuk menanyakan opsi naskah kepada user. Langsung pilih sudut pandang pertanyaan pembuka yang paling relevan dengan target audiens dan terapkan ke dalam kode.
+- **Struktur Hero Gabungan:**
+  1. **Editorial Eyebrow:** Identitas kurasi yang jelas (contoh: `Etalase Karya Digital Terkurasi`).
+  2. **Curiosity Question Headline:** Pertanyaan tajam seputar masalah atau paradoks nyata yang memicu rasa ingin tahu (hindari kalimat jualan langsung di baris pertama).
+  3. **Visual Proof Section:** Grid kartu/produk dengan pencahayaan studio hangat sebagai bukti visual langsung.
+  4. **Natural CTA Reveal:** Tombol aksi utama (`Lihat detail karya`, `Pajang karyamu`, `Mulai sekarang`) ditempatkan setelah pengunjung melihat nilai visualnya.

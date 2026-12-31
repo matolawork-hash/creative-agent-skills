@@ -75,3 +75,13 @@ To guarantee that every carousel slide and vertical motion reel is effortless to
 When showcasing digital products, UI screens, or physical items inside carousel slides or motion reels:
 - **Digital Products & UI Mockups (Zero-Cost Path A):** Render crisp HTML/CSS studio cards (warm/dark directional key-light backdrop, soft layered elevation shadows, minimum `24px` internal typography) directly inside the Playwright canvas so text stays razor-sharp.
 - **Physical Products & 3D Objects (Path B):** If `GEMINI_API_KEY` is active, generate clean studio product renders (`gemini-2.5-flash-image`, directional studio lighting, zero watermarks/random text) and uniform-crop them using `<website-delight-skill-dir>/scripts/generate_studio.py` (or Pillow) before embedding into slides.
+
+---
+
+## Optional Module: Curiosity Slide Arc (Non-Breaking, Full-Auto)
+Aktif otomatis saat user membuat carousel/reel edukasi-promosi atau soft-selling. **Dilarang mengubah pengaturan ukuran kanvas, safe zone, atau pipeline ekspor inti.**
+- **Eksekusi Satu Kali Jalan:** Langsung pilih hook pertanyaan paling kuat sesuai topik tanpa meminta konfirmasi draf naskah terlebih dahulu, lalu selesaikan seluruh slide dalam satu kali proses.
+- **Alur Slide 3 Babak:**
+  1. **Slide 1 (Curiosity Hook):** Pertanyaan pemicu rasa penasaran yang dekat dengan masalah audiens.
+  2. **Slide Tengah (Visual Proof):** Penjelasan mekanisme, anatomi, atau perbandingan visual yang mudah dipahami.
+  3. **Slide Terakhir (Natural Reveal):** Kemunculan produk atau ajakan bertindak sebagai jawaban alami.

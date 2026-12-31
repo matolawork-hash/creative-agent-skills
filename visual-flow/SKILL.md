@@ -72,3 +72,9 @@ Secara **default**, pilih dan jalankan kombinasi paling optimal, ringan di CPU `
 This section applies **ONLY** when the user explicitly requests static studio product images (`.webp` / `.png`) instead of a video. All existing 2D/2.5D/3D video workflows remain unchanged:
 - **Path A (Zero-Cost Retina Studio Render):** Build a single HTML/CSS studio scene (directional warm/dark key light, soft layered shadows, crisp typography `>= 24px`), capture via Playwright at `2x` scale, and convert/crop to uniform `.webp` using `<website-delight-skill-dir>/scripts/generate_studio.py` (skip audio TTS and FFmpeg video assembly).
 - **Path B (Commercial Studio Photography):** When `GEMINI_API_KEY` is available for physical/3D products, generate via `gemini-2.5-flash-image` and uniform-crop to `.webp` using `<website-delight-skill-dir>/scripts/generate_studio.py`.
+
+---
+
+## Optional Module: Curiosity Script & Visual Flow (Non-Breaking, Full-Auto)
+Berjalan otomatis pada tahap penyusunan naskah dan alur adegan untuk video/visual promosi. **Dilarang memodifikasi skrip rendering gambar, video, maupun pipeline normalisasi FFmpeg yang sudah ada.**
+- **Eksekusi Satu Kali Jalan:** Langsung tentukan sudut pandang pertanyaan pembuka terkuat, susun naskah 3 babak (*Pertanyaan Penasaran -> Penjelasan Visual Konkret -> Produk Muncul di Akhir*), dan segera eksekusi pipeline visual hingga tuntas tanpa jeda konfirmasi.
