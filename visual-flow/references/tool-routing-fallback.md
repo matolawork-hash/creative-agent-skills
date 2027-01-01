@@ -8,7 +8,7 @@ Note: `visual-flow` enforces strict quality-first routing; ALWAYS exhaust paid A
 - **AI Video Clips (Expressive / Cinematic / Physics / Action):** Paid Video APIs (`Kling AI` -> `Hailuo` -> `Veo` -> `HappyWan`) -> **Browser Automation via Google Flow (`Veo / Flow`)** -> animated Nano Banana keyframes (`Remotion` / `Playwright` / `FFmpeg` Ken Burns & parallax).
 
 ## 2. Voice-Over (TTS)
-- **All Genres (History / Education / Promo / Storytelling):** Paid/Free API (`Gemini TTS` -> `Chirp 3 HD`) -> **Browser Automation via Gemini Web App (`Read Aloud` / expressive voice)** -> `edge-tts` (`id-ID-ArdiNeural` or `id-ID-GadisNeural` with `rate=-8%`, **STRICTLY NO echo/reverb**).
+- **All Genres (History / Education / Promo / Storytelling):** Paid/Free API (`Gemini TTS` -> `Chirp 3 HD`) -> **Browser Automation via `~/.antigravity/skills/visual-flow/helpers/gemini_read_aloud.py` (Google AI Plus profile `~/.cache/ms-playwright/google-ai-profile`)** -> `edge-tts` (`id-ID-ArdiNeural` or `id-ID-GadisNeural` with `rate=-8%`, **STRICTLY NO echo/reverb**).
 
 ## 3. Subtitles / Captions (NON-NEGOTIABLE)
 - **Word-Level Karaoke & Sync:** `Groq Whisper API` -> local `whisper` / `mutagen`+`pydub` -> VTT/SRT timing parser. Word-highlighted karaoke subtitles MUST always be burned/rendered onto the final video.
