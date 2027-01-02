@@ -136,3 +136,9 @@ Before concluding any video task, verify via `timeline_view.py` and `ffprobe`:
 ### 3. Atmospheric Brightness & Contrast in Local Visual Fallback
 - When using the local procedural fallback (HTML5 Canvas / Remotion / PIL-NumPy), NEVER use pure black (`#000000` or luminance < 15%) as the primary sky or background color for night/storm scenes.
 - Always render multi-layered atmospheric gradients (minimum 20%–35% luminance for storm/night skies, moonlight/lightning glow, rim-lighting on characters/structures, and distinct foreground/midground contrast) so silhouettes, architecture, and characters remain crisp and clearly visible throughout the entire video, not only during lightning flashes.
+
+---
+
+## Built-in Google Flow Automation Helper (`helpers/gen_flow_videos.py`)
+- **Mandatory Priority Before Local 2.5D Fallback**: When paid API keys (Kling, Hailuo, fal.ai) are absent, DO NOT skip straight to local HTML5 Canvas / PIL procedural rendering. Instead, generate keyframe images via Gemini / Nano Banana (`GEMINI_API_KEY`) and animate them using the bundled Playwright helper at `helpers/gen_flow_videos.py` (which uses the pre-authenticated profile `~/.cache/ms-playwright/google-ai-profile` and already supports Indonesian UI `Opsi lainnya` -> `Unduh`).
+- **Adapt to Target Project**: Copy `helpers/gen_flow_videos.py` into the active project's `tools/` directory and update its segment/timeline input paths to match the current project.
