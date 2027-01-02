@@ -120,3 +120,19 @@ Before concluding any video task, verify via `timeline_view.py` and `ffprobe`:
     - **Strict YouTube Shorts Ceiling (`<= 178s`):** For vertical `9:16` Shorts projects, keep total runtime strictly at or below **`178.0 seconds` (`2:58`)** so YouTube automatically classifies it as a Short rather than a regular long-form video (`> 180s`).
     - **Adaptive Vocal Onset Snap:** After capturing native `edge-tts` `.vtt` cues, analyze the synthesized `.wav` amplitude envelope (`15ms` RMS window) for words longer than `0.28s` and snap `word.start` forward (up to `+0.11s`, clamped to neighbor bounds) to the actual first vocal energy burst (`38%` peak amplitude) so long/prefixed words align tightly with spoken rhythm without advancing short words.
     - **Strict 2-Line Zero-Orphan Phrase Chunking:** Merge standalone punctuation tokens (`—`, `–`, `-`) into the preceding word, clamp phrase chunks to **8–9 words max** so subtitles NEVER overflow into 3+ lines, and apply a 1-word punctuation lookahead (`!nextEndsPunct`) plus compound-number protection (`satu–sembilan`, `puluh`, `belas`, `ratus`, `ribu`, `awal`, `akhir`, `sebelum`, `sesudah`) so a single final word (e.g. `"Masehi,"`) is never stranded alone in the next cue.
+
+---
+
+## Strict Quality Guardrails (TTS, Subtitles & Visual Fallback)
+
+### 1. Clause Segmentation for TTS (No Mid-Phrase Breaks)
+- When splitting narration scripts into clauses for `edge-tts`, NEVER split in the middle of proper nouns, geographical names, titles, or compound noun phrases (e.g., keep "Amerika Tengah", "Sungai Nil", "Kaisar Yu", "penangkal petir" intact inside a single clause).
+- Split clauses ONLY at natural punctuation boundaries (periods, commas, colons, em-dashes) or complete logical sub-clauses so there are no unnatural breathing pauses mid-phrase.
+
+### 2. Sentence-Boundary Subtitle Chunking
+- When grouping `WordBoundary` timestamps into subtitle cues (max 7–8 words), EVERY cue MUST terminate at sentence-ending punctuation (`.`, `!`, `?`).
+- NEVER merge the trailing words of a finished sentence with the opening words of the next sentence in the same on-screen cue, even if the word count is below the maximum limit. A new sentence must only appear on screen at the exact timestamp its first word is spoken.
+
+### 3. Atmospheric Brightness & Contrast in Local Visual Fallback
+- When using the local procedural fallback (HTML5 Canvas / Remotion / PIL-NumPy), NEVER use pure black (`#000000` or luminance < 15%) as the primary sky or background color for night/storm scenes.
+- Always render multi-layered atmospheric gradients (minimum 20%–35% luminance for storm/night skies, moonlight/lightning glow, rim-lighting on characters/structures, and distinct foreground/midground contrast) so silhouettes, architecture, and characters remain crisp and clearly visible throughout the entire video, not only during lightning flashes.
